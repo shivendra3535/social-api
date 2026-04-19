@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: social-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/socialdb
+    username: postgres
+    password: rajat3535
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+server:
+  port: 8080
+
+
+app:
+  redis:
+    bot-cooldown-ttl: 600
+    notification-cooldown-ttl: 900
+    horizontal-cap: 100
+    vertical-cap: 20
+
+logging:
+  level:
+    com.assignment.socialapi: INFO
+    org.springframework.data.redis: WARN
